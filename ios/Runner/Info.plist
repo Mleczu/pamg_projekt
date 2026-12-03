@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Aplikacja potrzebuje dostępu do lokalizacji.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Aplikacja potrzebuje dostępu do lokalizacji.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Aplikacja potrzebuje dostępu do czujników ruchu w celu pomiaru przyspieszenia siły ciężkości.</string>
 </dict>
 </plist>
