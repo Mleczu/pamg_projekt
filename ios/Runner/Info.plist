@@ -71,6 +71,6 @@
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Aplikacja potrzebuje dostępu do lokalizacji.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>Aplikacja potrzebuje dostępu do czujników ruchu w celu pomiaru przyspieszenia siły ciężkości.</string>
+	<string>Aplikacja potrzebuje dostępu do czujników przyspieszenia.</string>
 </dict>
 </plist>

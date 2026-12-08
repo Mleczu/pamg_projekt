@@ -15,6 +15,9 @@ class _RegisterPageState extends State<RegisterPage> {
   final TextEditingController confirmPasswordController = TextEditingController();
   final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
 
+  bool showPassword = false;
+  bool showPasswordConfirm = false;
+
   Future<void> register() async {
     String username = usernameController.text;
     String password = passwordController.text;
@@ -61,9 +64,9 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.lock_outline, size: 70),
-              const SizedBox(height: 30),
-              const Text('Rejestracja', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+              Icon(Icons.app_registration, size: 70, color: Theme.of(context).colorScheme.primary ),
+              const SizedBox(height: 10),
+              Text('Rejestracja', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary )),
               const SizedBox(height: 30),
               TextField(
                 controller: usernameController,
@@ -76,21 +79,37 @@ class _RegisterPageState extends State<RegisterPage> {
               const SizedBox(height: 20),
               TextField(
                 controller: passwordController,
-                obscureText: true,
-                decoration: const InputDecoration(
+                obscureText: !showPassword,
+                decoration: InputDecoration(
                   labelText: 'Haslo',
                   border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.lock)
+                  prefixIcon: Icon(Icons.lock),
+                  suffixIcon: IconButton(
+                    icon: Icon(showPassword ? Icons.visibility_off : Icons.visibility),
+                    onPressed: () {
+                      setState(() {
+                        showPassword = !showPassword;
+                      });
+                    }
+                  )
                 )
               ),
               const SizedBox(height: 20),
               TextField(
                 controller: confirmPasswordController,
-                obscureText: true,
-                decoration: const InputDecoration(
+                obscureText: !showPasswordConfirm,
+                decoration: InputDecoration(
                   labelText: 'Powtórz hasło',
                   border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.lock)
+                  prefixIcon: Icon(Icons.lock),
+                  suffixIcon: IconButton(
+                    icon: Icon(showPasswordConfirm ? Icons.visibility_off : Icons.visibility),
+                    onPressed: () {
+                      setState(() {
+                        showPasswordConfirm = !showPasswordConfirm;
+                      });
+                    }
+                  )
                 )
               ),
               const SizedBox(height: 20),
@@ -98,6 +117,10 @@ class _RegisterPageState extends State<RegisterPage> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: register,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  ),
                   child: const Padding(
                     padding: EdgeInsets.all(15),
                     child: Text('Zarejestruj', style: TextStyle(fontSize: 18))
@@ -109,6 +132,10 @@ class _RegisterPageState extends State<RegisterPage> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: navLogin,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  ),
                   child: const Padding(
                     padding: EdgeInsets.all(15),
                     child: Text('Przejdz do logowania', style: TextStyle(fontSize: 18))

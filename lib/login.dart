@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'register.dart';
-// import 'map.dart';
+import 'map.dart';
 
 class LoginPage extends StatefulWidget {
   final String? username;
@@ -16,6 +16,8 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final FlutterSecureStorage secureStorage = const FlutterSecureStorage();
+
+  bool showPassword = false;
 
   @override
   void initState() {
@@ -42,8 +44,7 @@ class _LoginPageState extends State<LoginPage> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Nieprawidłowe hasło')));
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Zalogowano pomyślnie')));
-    // Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const MapPage()));
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const MapPage()));
   }
 
   void navRegister() {
@@ -59,32 +60,44 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.lock_outline, size: 70),
-              const SizedBox(height: 30),
-              const Text('Logowanie', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+              Icon(Icons.login_outlined, size: 70, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(height: 10),
+              Text('Logowanie', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary )),
               const SizedBox(height: 30),
               TextField(
                 controller: usernameController,
                 decoration: const InputDecoration(
                   labelText: 'Login',
                   border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.person)
+                  prefixIcon: Icon(Icons.person),
                 ),
               ),
               const SizedBox(height: 20),
               TextField(
                 controller: passwordController,
-                obscureText: true,
-                decoration: const InputDecoration(
+                obscureText: !showPassword,
+                decoration: InputDecoration(
                   labelText: 'Haslo',
                   border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.lock)
+                  prefixIcon: Icon(Icons.lock),
+                  suffixIcon: IconButton(
+                    icon: Icon(showPassword ? Icons.visibility_off : Icons.visibility),
+                    onPressed: () {
+                      setState(() {
+                        showPassword = !showPassword;
+                      });
+                    }
+                  )
                 )
               ),
               const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  ),
                   onPressed: login,
                   child: const Padding(
                     padding: EdgeInsets.all(15),
@@ -97,6 +110,10 @@ class _LoginPageState extends State<LoginPage> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: navRegister,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  ),
                   child: const Padding(
                     padding: EdgeInsets.all(15),
                     child: Text('Przejdz do rejestracji', style: TextStyle(fontSize: 18))
